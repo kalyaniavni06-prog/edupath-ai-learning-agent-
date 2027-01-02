@@ -14,4 +14,23 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches every EduPath section to a content route", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const paths = [
+      "/profile",
+      "/skill-analysis",
+      "/roadmap",
+      "/learning-hub",
+      "/practice-lab",
+      "/career-hub",
+      "/progress-reports",
+      "/ai-assistant",
+      "/settings",
+    ] as const;
+
+    for (const path of paths) {
+      expect(router.matchRoutes(path).at(-1)?.routeId, `${path} should match a content route`).not.toBe(rootRouteId);
+    }
+  });
 });

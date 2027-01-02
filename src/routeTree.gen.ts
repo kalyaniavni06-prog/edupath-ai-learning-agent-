@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AiAssistantRouteImport } from './routes/ai-assistant'
+import { Route as CareerHubRouteImport } from './routes/career-hub'
+import { Route as LearningHubRouteImport } from './routes/learning-hub'
+import { Route as PracticeLabRouteImport } from './routes/practice-lab'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as ProgressReportsRouteImport } from './routes/progress-reports'
+import { Route as RoadmapRouteImport } from './routes/roadmap'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SkillAnalysisRouteImport } from './routes/skill-analysis'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AiAssistantRoute = AiAssistantRouteImport.update({
+  id: '/ai-assistant',
+  path: '/ai-assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareerHubRoute = CareerHubRouteImport.update({
+  id: '/career-hub',
+  path: '/career-hub',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearningHubRoute = LearningHubRouteImport.update({
+  id: '/learning-hub',
+  path: '/learning-hub',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PracticeLabRoute = PracticeLabRouteImport.update({
+  id: '/practice-lab',
+  path: '/practice-lab',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgressReportsRoute = ProgressReportsRouteImport.update({
+  id: '/progress-reports',
+  path: '/progress-reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoadmapRoute = RoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkillAnalysisRoute = SkillAnalysisRouteImport.update({
+  id: '/skill-analysis',
+  path: '/skill-analysis',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ai-assistant': typeof AiAssistantRoute
+  '/career-hub': typeof CareerHubRoute
+  '/learning-hub': typeof LearningHubRoute
+  '/practice-lab': typeof PracticeLabRoute
+  '/profile': typeof ProfileRoute
+  '/progress-reports': typeof ProgressReportsRoute
+  '/roadmap': typeof RoadmapRoute
+  '/settings': typeof SettingsRoute
+  '/skill-analysis': typeof SkillAnalysisRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ai-assistant': typeof AiAssistantRoute
+  '/career-hub': typeof CareerHubRoute
+  '/learning-hub': typeof LearningHubRoute
+  '/practice-lab': typeof PracticeLabRoute
+  '/profile': typeof ProfileRoute
+  '/progress-reports': typeof ProgressReportsRoute
+  '/roadmap': typeof RoadmapRoute
+  '/settings': typeof SettingsRoute
+  '/skill-analysis': typeof SkillAnalysisRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ai-assistant': typeof AiAssistantRoute
+  '/career-hub': typeof CareerHubRoute
+  '/learning-hub': typeof LearningHubRoute
+  '/practice-lab': typeof PracticeLabRoute
+  '/profile': typeof ProfileRoute
+  '/progress-reports': typeof ProgressReportsRoute
+  '/roadmap': typeof RoadmapRoute
+  '/settings': typeof SettingsRoute
+  '/skill-analysis': typeof SkillAnalysisRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/ai-assistant'
+    | '/career-hub'
+    | '/learning-hub'
+    | '/practice-lab'
+    | '/profile'
+    | '/progress-reports'
+    | '/roadmap'
+    | '/settings'
+    | '/skill-analysis'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/ai-assistant'
+    | '/career-hub'
+    | '/learning-hub'
+    | '/practice-lab'
+    | '/profile'
+    | '/progress-reports'
+    | '/roadmap'
+    | '/settings'
+    | '/skill-analysis'
+  id:
+    | '__root__'
+    | '/'
+    | '/ai-assistant'
+    | '/career-hub'
+    | '/learning-hub'
+    | '/practice-lab'
+    | '/profile'
+    | '/progress-reports'
+    | '/roadmap'
+    | '/settings'
+    | '/skill-analysis'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AiAssistantRoute: typeof AiAssistantRoute
+  CareerHubRoute: typeof CareerHubRoute
+  LearningHubRoute: typeof LearningHubRoute
+  PracticeLabRoute: typeof PracticeLabRoute
+  ProfileRoute: typeof ProfileRoute
+  ProgressReportsRoute: typeof ProgressReportsRoute
+  RoadmapRoute: typeof RoadmapRoute
+  SettingsRoute: typeof SettingsRoute
+  SkillAnalysisRoute: typeof SkillAnalysisRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ai-assistant': {
+      id: '/ai-assistant'
+      path: '/ai-assistant'
+      fullPath: '/ai-assistant'
+      preLoaderRoute: typeof AiAssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/career-hub': {
+      id: '/career-hub'
+      path: '/career-hub'
+      fullPath: '/career-hub'
+      preLoaderRoute: typeof CareerHubRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learning-hub': {
+      id: '/learning-hub'
+      path: '/learning-hub'
+      fullPath: '/learning-hub'
+      preLoaderRoute: typeof LearningHubRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/practice-lab': {
+      id: '/practice-lab'
+      path: '/practice-lab'
+      fullPath: '/practice-lab'
+      preLoaderRoute: typeof PracticeLabRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/progress-reports': {
+      id: '/progress-reports'
+      path: '/progress-reports'
+      fullPath: '/progress-reports'
+      preLoaderRoute: typeof ProgressReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roadmap': {
+      id: '/roadmap'
+      path: '/roadmap'
+      fullPath: '/roadmap'
+      preLoaderRoute: typeof RoadmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skill-analysis': {
+      id: '/skill-analysis'
+      path: '/skill-analysis'
+      fullPath: '/skill-analysis'
+      preLoaderRoute: typeof SkillAnalysisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AiAssistantRoute: AiAssistantRoute,
+  CareerHubRoute: CareerHubRoute,
+  LearningHubRoute: LearningHubRoute,
+  PracticeLabRoute: PracticeLabRoute,
+  ProfileRoute: ProfileRoute,
+  ProgressReportsRoute: ProgressReportsRoute,
+  RoadmapRoute: RoadmapRoute,
+  SettingsRoute: SettingsRoute,
+  SkillAnalysisRoute: SkillAnalysisRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
